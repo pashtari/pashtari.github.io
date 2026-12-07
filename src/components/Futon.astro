@@ -1,0 +1,480 @@
+---
+/**
+ * FUTON: a short introduction, with the method, results and theory behind
+ * "Show more". Text and numbers come from src/data/research.ts.
+ */
+import boundInterval from '../assets/figures/futon-bound-interval.svg';
+import forwardPass from '../assets/figures/futon-forward-pass.svg';
+import kodim19 from '../assets/figures/futon-kodim19.png';
+import poster from '../assets/figures/futon-poster.png';
+import resultsImage from '../assets/figures/futon-results-image.svg';
+import { futon } from '../data/research';
+import Authors from './Authors.astro';
+import Equation from './Equation.astro';
+import Figure from './Figure.astro';
+import Icon from './Icon.astro';
+import More from './More.astro';
+import ResourceLinks from './ResourceLinks.astro';
+
+const credit = 'From the paper, CC BY 4.0.';
+---
+
+<article class="item" id="futon" aria-labelledby="futon-title">
+  <div class="item-top">
+    <div class="text">
+      <p class="item-venue"><span class="chip">{futon.venue}</span></p>
+      <h3 class="item-title" id="futon-title">
+        {futon.name}<span class="visually-hidden">: </span>
+        <span class="rest">{futon.title}</span>
+      </h3>
+      <p class="byline">
+        <Authors authors={futon.authors} indices />
+      </p>
+      <p class="affiliations label">
+        {
+          futon.affiliations.map((name, i) => (
+            <span><sup>{i + 1}</sup>{name}</span>
+          ))
+        }
+      </p>
+      <p class="item-brief">{futon.brief}</p>
+      <ResourceLinks links={futon.links} about="FUTON" />
+      <a class="install" href={futon.install.href} aria-label={`${futon.install.command}, on PyPI`}>
+        <span aria-hidden="true">$</span>
+        <code>{futon.install.command}</code>
+      </a>
+    </div>
+
+    <Figure
+      n={1}
+      src={forwardPass}
+      alt="FUTON’s forward pass for one pixel. Each coordinate is expanded on a fixed basis of cosines; learned factor matrices project the two expansions, which are multiplied elementwise; a small head maps the result to the pixel’s color."
+      sizes="(min-width: 60rem) 36rem, 92vw"
+    >
+      The forward pass for one pixel. A fixed basis expands each coordinate, a tensor network combines the
+      axes, and a head gives the color.
+      <Fragment slot="credit">{credit}</Fragment>
+    </Figure>
+  </div>
+
+  <More about="FUTON" long>
+    <div class="idea">
+      <div class="text">
+        <p class="tagline">{futon.tagline}</p>
+        <div class="prose">
+          {futon.summary.map((paragraph) => <p set:html={paragraph} />)}
+        </div>
+      </div>
+      <dl class="ingredients">
+        {
+          futon.ingredients.map((item) => (
+            <div class="ingredient">
+              <dt>
+                <span class="caps">{item.name}</span>
+                <span class="gives">{item.gives}</span>
+              </dt>
+              <dd>
+                <Equation name={item.equation} label={item.alt} />
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <section class="results" aria-labelledby="futon-results">
+      <div class="results-head">
+        <h4 id="futon-results" class="caps">Results</h4>
+        <p>{futon.results.intro}</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Task</th>
+              <th scope="col">Budget</th>
+              <th scope="col">FUTON</th>
+              <th scope="col">Strongest baseline</th>
+              <th scope="col" class="num">Reaches it</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              futon.results.rows.map((row) => (
+                <tr>
+                  <th scope="row">
+                    {row.task}
+                    <span class="sub">{row.data}</span>
+                  </th>
+                  <td data-label="Budget">
+                    {row.params}
+                    <span class="sub">parameters</span>
+                  </td>
+                  <td data-label="FUTON" class="lead">
+                    {row.futon}
+                    <span class="sub">in {row.futonTime}</span>
+                  </td>
+                  <td data-label="Strongest baseline">
+                    {row.baselineScore}
+                    <span class="sub">
+                      {row.baseline}, in {row.baselineTime}
+                    </span>
+                  </td>
+                  <td data-label="Reaches it" class="num sooner">
+                    {row.sooner}
+                    <span class="sub">sooner</span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note label">{futon.results.note}</p>
+    </section>
+
+    <Figure
+      n={2}
+      src={resultsImage}
+      alt="Three plots for the Kodak images. Left: PSNR against training time on a log scale for FUTON, Instant-NGP, TensoRF, FINER and SIREN; FUTON ends highest, within about four seconds. Middle: every model’s final PSNR against its training time. Right: final PSNR against inference throughput, where FUTON is both the most accurate and the fastest."
+      sizes="(min-width: 80rem) 66rem, 92vw"
+    >
+      Images, at about 197k parameters. PSNR against training time for FUTON and the strongest model of
+      each family, then every model’s final PSNR against its training time and its inference throughput.
+      <Fragment slot="credit">{credit}</Fragment>
+    </Figure>
+
+    <Figure
+      n={3}
+      src={kodim19}
+      alt="A Kodak photograph of a lighthouse behind a white fence, as reconstructed by SIREN at 33.72 dB, FINER at 35.45 dB, Instant-NGP at 35.64 dB, TensoRF at 35.12 dB and FUTON at 37.98 dB, next to the ground truth. Two regions are magnified beneath each."
+      widths={[480, 720, 960, 1280, 1680, 2398]}
+      sizes="(min-width: 80rem) 66rem, 92vw"
+      inset={false}
+    >
+      One of the 24 images, with each model’s PSNR and two regions magnified.
+      <Fragment slot="credit">{credit}</Fragment>
+    </Figure>
+
+    <div class="pair">
+      <div class="text">
+        <h4 class="caps">Known before training</h4>
+        <p class="prose">{futon.theory}</p>
+      </div>
+      <Figure
+        n={4}
+        src={boundInterval}
+        alt="A PSNR axis with three marks, in increasing order. Certified: reached without training. Ceiling: no FUTON of this size passes it. Truncation: no rank passes it at this resolution. The best FUTON lies between the first two."
+        zoom={false}
+        sizes="(min-width: 60rem) 36rem, 92vw"
+      >
+        The bracket on the best FUTON of a given resolution and rank.
+        <Fragment slot="credit">{credit}</Fragment>
+      </Figure>
+    </div>
+
+    <div class="pair">
+      <div class="text">
+        <h4 class="caps">More on the project site</h4>
+        <p class="prose">
+          Theory, ablations, every benchmark and the documentation of the Inro library are on the project
+          site.
+        </p>
+        <a class="cta" href={futon.projectSite}>
+          Visit the Inro site
+          <Icon name="right" />
+        </a>
+      </div>
+      <Figure
+        n={5}
+        src={poster}
+        alt="The FUTON poster for NeurIPS 2026: motivation, key idea, architecture, theory, results on images, occupancy volumes and radiance fields, and takeaways."
+        widths={[480, 720, 960, 1280]}
+        sizes="(min-width: 60rem) 36rem, 92vw"
+        inset={false}
+      >
+        The NeurIPS 2026 poster.
+      </Figure>
+    </div>
+  </More>
+</article>
+
+<style>
+  .byline {
+    margin-top: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .affiliations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1.25rem;
+    margin-top: 0.3rem;
+  }
+
+  .affiliations sup {
+    margin-right: 0.15em;
+    font-size: 0.72em;
+    line-height: 0;
+  }
+
+  .install {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.7em;
+    margin-top: 1.1rem;
+    padding: 0.45em 0.9em;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    font-family: var(--font-code);
+    font-size: var(--step--1);
+    line-height: 1.4;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.18s var(--ease);
+  }
+
+  .install span {
+    color: var(--ink-mute);
+    user-select: none;
+  }
+
+  .install code {
+    font-size: 1em;
+  }
+
+  .install:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  /* Behind "Show more": the idea beside its two ingredients, then the evidence. */
+  .idea,
+  .pair {
+    display: grid;
+    gap: 2rem 3rem;
+  }
+
+  .pair {
+    align-items: center;
+  }
+
+  .tagline {
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+    font-size: var(--step-1);
+    line-height: 1.35;
+  }
+
+  .ingredients {
+    display: grid;
+    align-content: start;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .ingredient {
+    padding-block: 1.2rem 1.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ingredient dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
+  }
+
+  .gives {
+    font-size: var(--step--1);
+    color: var(--ink-mute);
+  }
+
+  .ingredient dd {
+    margin-top: 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.125rem);
+  }
+
+  .pair h4 {
+    margin-bottom: 0.8rem;
+    color: var(--ink-mute);
+  }
+
+  /* Results */
+  .results-head {
+    display: grid;
+    gap: 0.6rem 3rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .results-head h4 {
+    color: var(--ink-mute);
+  }
+
+  .results-head p {
+    max-width: var(--measure);
+    color: var(--ink-soft);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    font-variant-numeric: tabular-nums lining-nums;
+    text-align: left;
+  }
+
+  thead th {
+    padding: 0.7rem 1.5rem 0.7rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    white-space: nowrap;
+  }
+
+  tbody th,
+  tbody td {
+    padding: 0.9rem 1.5rem 0.95rem 0;
+    vertical-align: top;
+    font-weight: 400;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  tbody tr + tr > * {
+    border-top: 1px solid var(--rule);
+  }
+
+  tbody th {
+    font-weight: 600;
+  }
+
+  .sub {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: var(--step--1);
+    font-weight: 400;
+    color: var(--ink-mute);
+  }
+
+  .num {
+    text-align: right;
+    padding-right: 0 !important;
+  }
+
+  .sooner {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .table-note {
+    max-width: 46rem;
+    margin-top: 0.9rem;
+  }
+
+  /* Narrow screens: each task becomes a small block. */
+  @media (max-width: 43.99rem) {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    table,
+    tbody,
+    tr {
+      display: block;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.25rem;
+      padding-block: 1.25rem 1.4rem;
+    }
+
+    tbody tr + tr {
+      border-top: 1px solid var(--rule);
+    }
+
+    tbody tr + tr > * {
+      border-top: 0;
+    }
+
+    tbody th,
+    tbody td {
+      display: block;
+      padding: 0;
+      white-space: normal;
+    }
+
+    tbody th {
+      grid-column: 1 / -1;
+    }
+
+    tbody td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: var(--step--2);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+
+    .num {
+      text-align: left;
+    }
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    margin-top: 1.25rem;
+    padding: 0.65em 1em 0.65em 1.1em;
+    background: var(--ink);
+    border-radius: var(--radius);
+    color: var(--paper);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .cta:hover {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  .cta :global(.icon) {
+    width: 0.8em;
+    height: 0.8em;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .cta:hover :global(.icon) {
+    transform: translateX(3px);
+  }
+
+  @media (min-width: 60rem) {
+    .idea,
+    .pair {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+
+    .results-head {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+      align-items: baseline;
+    }
+  }
+</style>

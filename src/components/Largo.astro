@@ -1,0 +1,127 @@
+---
+/** LARGO: a short introduction, with the rest behind "Show more". Text: src/data/research.ts. */
+import layer from '../assets/figures/largo-layer.png';
+import overview from '../assets/figures/largo-overview.png';
+import { largo } from '../data/research';
+import Authors from './Authors.astro';
+import Figure from './Figure.astro';
+import More from './More.astro';
+import ResourceLinks from './ResourceLinks.astro';
+
+const credit = 'From the paper, CC BY 4.0.';
+---
+
+<article class="item" id="largo" aria-labelledby="largo-title">
+  <div class="item-top">
+    <div class="text">
+      <p class="item-venue"><span class="chip">{largo.venue}</span></p>
+      <h3 class="item-title" id="largo-title">
+        {largo.name}<span class="visually-hidden">: </span>
+        <span class="rest">{largo.title}</span>
+      </h3>
+      <p class="byline">
+        <Authors authors={largo.authors} />
+      </p>
+      <p class="affiliations label">{largo.affiliations.join(', ')}</p>
+      <p class="item-brief">{largo.brief}</p>
+      <ResourceLinks links={largo.links} about="LARGO" />
+    </div>
+
+    <Figure
+      n={6}
+      src={overview}
+      alt="LARGO at the network level. On the left, one dedicated network per subset of input MRI modalities, each with its own stem, convolutional layers and head. In the middle, the kernels of matching layers are stacked into a tensor W with modes for model, input channels, output channels and kernel, and factorized by CP into factors A, B, C and D. On the right, a single hypernetwork with low-rank convolutional layers handles any subset."
+      sizes="(min-width: 60rem) 36rem, 92vw"
+    >
+      The dedicated models, one per subset of modalities, are compressed into one hypernetwork.
+      <Fragment slot="credit">{credit}</Fragment>
+    </Figure>
+  </div>
+
+  <More about="LARGO" long>
+    <div class="pair">
+      <div class="text">
+        <p class="tagline">{largo.tagline}</p>
+        <div class="prose">
+          {largo.summary.map((paragraph) => <p set:html={paragraph} />)}
+        </div>
+      </div>
+      <dl class="facts">
+        {
+          largo.facts.map((fact) => (
+            <div>
+              <dt>{fact.value}</dt>
+              <dd>{fact.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <Figure
+      n={7}
+      src={layer}
+      alt="One low-rank convolutional layer in three steps. First, stack the dedicated kernels along a new model mode into a tensor W. Second, factorize W with CP into a model factor A and kernel factors B, C and D. Third, for the available modalities, select the matching row of A and reconstruct only that subset’s kernel."
+      sizes="(min-width: 80rem) 66rem, 92vw"
+    >
+      One layer: stack the kernels, factorize with CP, reconstruct only the kernel of the subset at hand.
+      <Fragment slot="credit">{credit}</Fragment>
+    </Figure>
+  </More>
+</article>
+
+<style>
+  .byline {
+    margin-top: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .affiliations {
+    margin-top: 0.3rem;
+  }
+
+  .pair {
+    display: grid;
+    gap: 2rem 3rem;
+  }
+
+  .tagline {
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+    font-size: var(--step-1);
+    line-height: 1.35;
+  }
+
+  .facts {
+    display: grid;
+    align-content: start;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: baseline;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .facts dt {
+    font-weight: 600;
+    line-height: 1.4;
+    font-variant-numeric: lining-nums;
+  }
+
+  .facts dd {
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 60rem) {
+    .pair {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+</style>

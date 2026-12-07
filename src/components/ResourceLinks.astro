@@ -1,0 +1,26 @@
+---
+/** A row of links to a paper's resources. */
+import type { ResourceLink } from '../data/research';
+import Icon from './Icon.astro';
+
+interface Props {
+  links: readonly ResourceLink[];
+  /** What the links belong to, for screen readers. */
+  about: string;
+}
+
+const { links, about } = Astro.props;
+---
+
+<ul class="links" aria-label={`Resources for ${about}`}>
+  {
+    links.map((link) => (
+      <li>
+        <a href={link.href}>
+          {link.label}
+          <Icon name="out" />
+        </a>
+      </li>
+    ))
+  }
+</ul>

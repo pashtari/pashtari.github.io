@@ -1,0 +1,261 @@
+---
+import { Picture } from 'astro:assets';
+import headshot from '../assets/portrait/headshot.jpg';
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap grid">
+    <div class="intro">
+      <h1 id="hero-title">{site.name}</h1>
+      <p class="role">
+        <span>{site.role[0]}</span><span class="visually-hidden">, </span><span>{site.role[1]}</span>
+      </p>
+      <div class="statement">
+        {site.statement.map((paragraph) => <p set:html={paragraph} />)}
+      </div>
+
+      <nav class="jump" aria-label="Shortcuts">
+        <ul class="primary">
+          <li>
+            <a href="#publications">
+              Publications
+              <Icon name="down" />
+            </a>
+          </li>
+          <li>
+            <a href="#research">
+              Research
+              <Icon name="down" />
+            </a>
+          </li>
+        </ul>
+        <ul class="profiles">
+          <li>
+            <a href={site.links.scholar}>
+              <Icon name="scholar" />
+              Google Scholar
+            </a>
+          </li>
+          <li>
+            <a href={site.links.github}>
+              <Icon name="github" />
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a href={site.links.linkedin}>
+              <Icon name="linkedin" />
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="photo">
+      <Picture
+        src={headshot}
+        width={800}
+        height={1000}
+        fit="cover"
+        position="center"
+        widths={[160, 240, 320, 480, 640, 800]}
+        sizes="(min-width: 64rem) 19rem, (min-width: 44rem) 15rem, 7.5rem"
+        formats={['avif']}
+        fallbackFormat="webp"
+        quality={80}
+        alt={`Portrait of ${site.name}`}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) var(--space-section);
+  }
+
+  /* On a phone the photograph sits above the name, small; from a tablet up it
+     takes a column of its own on the right. */
+  .grid {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .photo {
+    order: -1;
+    width: 7.5rem;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--paper-sunk);
+    border-radius: var(--radius);
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .intro {
+    container-type: inline-size;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 650;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  /* "Postdoctoral Researcher | Computer Vision & Deep Learning": stacked where
+     the column is narrow, on one line with a divider where it is wide enough.
+     The column's width decides, never how wide a typeface happens to run. */
+  .role {
+    --gap: 0.7em;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.9rem;
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  @container (min-width: 40rem) {
+    .role {
+      flex-direction: row;
+    }
+
+    .role > span:last-child {
+      margin-left: var(--gap);
+      padding-left: var(--gap);
+      border-left: 1px solid var(--rule-strong);
+    }
+  }
+
+  .statement {
+    max-width: var(--measure);
+    margin-top: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    font-size: var(--step-1);
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .statement :global(p + p) {
+    margin-top: 0.85em;
+  }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    text-decoration: none;
+  }
+
+  /* The two in-page destinations read as buttons; the profiles as plain links. */
+  .primary a {
+    padding: 0.65em 1em 0.65em 1.1em;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    transition:
+      background-color 0.2s var(--ease),
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+
+  .primary li:first-child a {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .primary a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+
+  .primary :global(.icon) {
+    width: 0.78em;
+    height: 0.78em;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .primary a:hover :global(.icon) {
+    transform: translateY(2px);
+  }
+
+  /* The profile links share the buttons' row only where the column has room for
+     both in any typeface; otherwise they take a row of their own. */
+  .profiles {
+    flex-basis: 100%;
+    gap: 0.5rem 1.5rem !important;
+  }
+
+  @container (min-width: 42rem) {
+    .jump {
+      flex-wrap: nowrap;
+    }
+
+    .profiles {
+      flex-basis: auto;
+    }
+  }
+
+  .profiles a {
+    padding-block: 0.4em;
+    color: var(--ink-soft);
+  }
+
+  .profiles a:hover {
+    color: var(--accent);
+  }
+
+  .profiles :global(.icon) {
+    width: 1.05em;
+    height: 1.05em;
+  }
+
+  @media (min-width: 44rem) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+      align-items: center;
+      gap: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .photo {
+      order: 0;
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) 19rem;
+    }
+  }
+</style>
