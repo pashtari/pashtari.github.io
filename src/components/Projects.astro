@@ -1,0 +1,170 @@
+---
+/**
+ * The project showcase. Text: src/data/projects.ts. Each project's figure is
+ * chosen below by its id.
+ */
+import deconverArchitecture from '../assets/figures/deconver-architecture.png';
+import factorizerNmf from '../assets/figures/factorizer-nmf-components.png';
+import qmfJpeg from '../assets/figures/qmf-flower-jpeg.png';
+import qmfResult from '../assets/figures/qmf-flower-qmf.png';
+import { projects } from '../data/projects';
+import Compare from './Compare.astro';
+import Figure from './Figure.astro';
+import More from './More.astro';
+import ResourceLinks from './ResourceLinks.astro';
+import SectionHead from './SectionHead.astro';
+
+const sizes = '(min-width: 60rem) 36rem, 92vw';
+---
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <SectionHead id="projects" title="Projects">
+      Three methods with papers, open code and something to look at: deconvolution as a network layer,
+      factorization as a codec, and factorization as attention.
+    </SectionHead>
+
+    <div class="list">
+      {
+        projects.map((project) => (
+          <article class="item" id={project.id} aria-labelledby={`${project.id}-title`}>
+            <div class="item-top">
+              <div class="text">
+                <p class="item-venue">
+                  <span class="chip">{project.venue}</span>
+                  <span>{project.year}</span>
+                </p>
+                <h3 class="item-title" id={`${project.id}-title`}>
+                  {project.name}<span class="visually-hidden">: </span>
+                  <span class="rest">{project.subtitle}</span>
+                </h3>
+                <p class="item-brief" set:html={project.description[0]} />
+                <ResourceLinks links={project.links} about={project.name} />
+                <More about={project.name}>
+                  <div class="prose">
+                    {project.description.slice(1).map((paragraph) => (
+                      <p set:html={paragraph} />
+                    ))}
+                  </div>
+                  <ul class="facts">
+                    {project.facts.map((fact) => (
+                      <li>{fact}</li>
+                    ))}
+                  </ul>
+                </More>
+              </div>
+
+              <div class="visual">
+                {project.id === 'deconver' && (
+                  <Figure
+                    n={8}
+                    src={deconverArchitecture}
+                    alt="The Deconver architecture: a U-shaped encoder and decoder built from Deconver blocks. Each block applies instance normalization, a Deconv Mixer and an MLP with residual connections. The Deconv Mixer wraps a nonnegative deconvolution layer between pointwise convolutions; the layer itself is a multiplicative update built from a filter and its adjoint."
+                    sizes={sizes}
+                  >
+                    Deconver, from the U-shaped network down to the nonnegative deconvolution layer.
+                    <Fragment slot="credit">From the paper, CC BY 4.0.</Fragment>
+                  </Figure>
+                )}
+
+                {project.id === 'qmf' && (
+                  <figure class="compare-figure" id="fig-9">
+                    <Compare
+                      sizes={sizes}
+                      before={{
+                        src: qmfJpeg,
+                        alt: 'A photograph of a pink zinnia compressed with JPEG at 0.14 bits per pixel: the petals break into flat patches of color and the dark background turns blotchy.',
+                        label: 'JPEG',
+                        detail: '0.14 bpp · 22.66 dB',
+                      }}
+                      after={{
+                        src: qmfResult,
+                        alt: 'The same photograph compressed with QMF at 0.12 bits per pixel: the petals and the center of the flower stay smooth and clearly drawn.',
+                        label: 'QMF',
+                        detail: '0.12 bpp · 31.63 dB',
+                      }}
+                    />
+                    <figcaption>
+                      <span class="fig-n">Fig. 9</span>
+                      <span class="caption">
+                        An image from CLIC at about 0.13 bits per pixel. Drag the divider: JPEG on the left, QMF on
+                        the right.
+                      </span>
+                      <span class="credit">From the paper’s repository, MIT license.</span>
+                    </figcaption>
+                  </figure>
+                )}
+
+                {project.id === 'factorizer' && (
+                  <Figure
+                    n={10}
+                    src={factorizerNmf}
+                    alt="Two rows of five brain MRI panels for one glioma case. Top row: the ground-truth segmentation, then the four spatial components of the first NMF layer, which outline anatomy. Bottom row: the T2 scan, then the four components of the last NMF layer, each of which picks out the tumour or one of its sub-regions."
+                    sizes={sizes}
+                    inset={false}
+                    widths={[480, 720, 960, 1280, 1680, 2476]}
+                  >
+                    NMF components of a Swin Factorizer on a high-grade glioma from BraTS. Left: ground truth and
+                    T2 scan. Top: the four components of the first NMF layer. Bottom: those of the last layer,
+                    where each one detects a region of the tumor.
+                    <Fragment slot="credit">From the paper, CC BY 4.0.</Fragment>
+                  </Figure>
+                )}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .item-venue span:not(.chip) {
+    font-variant-numeric: lining-nums;
+  }
+
+  .text :global(.more .body) {
+    gap: 1.25rem;
+  }
+
+  .facts {
+    border-top: 1px solid var(--rule-strong);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-soft);
+    font-variant-numeric: lining-nums;
+  }
+
+  .facts li {
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .visual {
+    min-width: 0;
+  }
+
+  .compare-figure figcaption {
+    margin-top: 0.8rem;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-mute);
+  }
+
+  .compare-figure .fig-n {
+    margin-right: 0.5em;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .compare-figure .caption {
+    color: var(--ink-soft);
+  }
+
+  .compare-figure .credit {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: var(--step--2);
+  }
+</style>

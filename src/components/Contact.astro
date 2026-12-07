@@ -1,0 +1,113 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+const { affiliation } = site;
+---
+
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <SectionHead id="contact" title="Contact">
+      For questions about the papers or the code, collaborations and visits, email is best.
+    </SectionHead>
+
+    <div class="grid">
+      <p class="email">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+
+      <div class="details">
+        <address>
+          <a href={affiliation.groupUrl}>{affiliation.groupName}</a><br />
+          <a href={affiliation.departmentUrl}>{affiliation.department}</a><br />
+          <a href={affiliation.universityUrl}>{affiliation.university}</a>, {affiliation.place}
+        </address>
+
+        <ul class="profiles">
+          <li>
+            <a href={site.links.scholar}>
+              <Icon name="scholar" />
+              Google Scholar
+            </a>
+          </li>
+          <li>
+            <a href={site.links.github}>
+              <Icon name="github" />
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a href={site.links.linkedin}>
+              <Icon name="linkedin" />
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 2rem 4rem;
+    align-items: start;
+  }
+
+  .email {
+    font-weight: 600;
+    font-size: var(--step-3);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .email a {
+    text-decoration: none;
+    background: linear-gradient(var(--accent-graphic), var(--accent-graphic)) no-repeat 0 100% / 100% 1px;
+    padding-bottom: 0.08em;
+    transition: color 0.2s var(--ease);
+  }
+
+  address {
+    font-style: normal;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .profiles a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding-block: 0.3em;
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+
+  .profiles a:hover {
+    color: var(--accent);
+  }
+
+  .profiles :global(.icon) {
+    width: 1.05em;
+    height: 1.05em;
+  }
+
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+</style>

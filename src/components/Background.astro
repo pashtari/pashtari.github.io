@@ -1,0 +1,137 @@
+---
+import { honours, interests, timeline } from '../data/background';
+import SectionHead from './SectionHead.astro';
+---
+
+<section class="section" id="background" aria-labelledby="background-title">
+  <div class="wrap">
+    <SectionHead id="background" title="Background" />
+
+    <div class="columns">
+      <div class="main">
+        <h3 class="caps">Positions and education</h3>
+        <ol class="entries">
+          {
+            timeline.map((entry) => (
+              <li>
+                <p class="period">{entry.period}</p>
+                <div>
+                  <p class="what">
+                    {entry.title}
+                    <span class="place">{entry.place}</span>
+                  </p>
+                  {entry.detail && <p class="detail" set:html={entry.detail} />}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="side">
+        <h3 class="caps">Research interests</h3>
+        <ul class="interests">
+          {interests.map((interest) => <li>{interest}</li>)}
+        </ul>
+
+        <h3 class="caps">Honors</h3>
+        <ol class="entries compact">
+          {
+            honours.map((entry) => (
+              <li>
+                <p class="period">{entry.period}</p>
+                <div>
+                  <p class="what small" set:html={entry.title} />
+                  <p class="detail">{entry.place}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .columns {
+    display: grid;
+    gap: 3.5rem 5rem;
+  }
+
+  h3 {
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--rule-strong);
+    color: var(--ink-mute);
+  }
+
+  .side h3:not(:first-child) {
+    margin-top: 3rem;
+  }
+
+  .entries li {
+    display: grid;
+    grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-block: 1.35rem 1.45rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .period {
+    padding-top: 0.12em;
+    font-size: var(--step--1);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+    color: var(--ink-mute);
+  }
+
+  .what {
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .place {
+    display: block;
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+
+  .detail {
+    max-width: 38rem;
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .compact li {
+    grid-template-columns: minmax(0, 3.25rem) minmax(0, 1fr);
+    padding-block: 1rem 1.1rem;
+  }
+
+  .compact .detail {
+    margin-top: 0.3rem;
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+
+  .interests li {
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--rule);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 64rem) {
+    .columns {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .entries:not(.compact) li {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+  }
+</style>
