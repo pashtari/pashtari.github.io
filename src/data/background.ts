@@ -11,14 +11,14 @@ export interface Entry {
 
 export const timeline: Entry[] = [
   {
-    period: '2024 – present',
+    period: '2025 – present',
     title: 'Postdoctoral Researcher',
     place: 'Ghent University',
     detail:
       '<a href="https://gaim.ugent.be/">Group for Artificial Intelligence and Sparse Modelling (GAIM)</a>, <a href="https://telin.ugent.be/telin/">Department of Telecommunications and Information Processing (TELIN)</a>.',
   },
   {
-    period: '2023 – 2024',
+    period: '2023 – 2025',
     title: 'Postdoctoral Researcher',
     place: 'KU Leuven',
     detail:
