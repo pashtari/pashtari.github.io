@@ -1,0 +1,152 @@
+---
+/**
+ * The band at the top of the page. Switch it off in src/data/site.ts
+ * (`announcement.enabled`); it also disappears by itself after `until`.
+ */
+import { announcement } from '../data/site';
+import Icon from './Icon.astro';
+
+const { enabled, until, headline, items } = announcement;
+// Shown through the end of `until` anywhere on Earth (noon UTC the next day).
+const expires = Date.parse(`${until}T12:00:00Z`) + 24 * 60 * 60 * 1000;
+const show = enabled && Date.now() < expires;
+---
+
+{
+  show && (
+    <aside class="announce" aria-label="Announcement" data-announce data-expires={expires}>
+      <div class="wrap inner">
+        <p class="headline">{headline}</p>
+        <ul class="sessions">
+          {items.map((item) => (
+            <li>
+              <a href={item.href}>
+                <b>{item.label}</b>
+                {item.board ? (
+                  <span>
+                    {item.when} · <span class="session">{item.where} · </span>
+                    <span class="board">{item.board}</span>
+                  </span>
+                ) : (
+                  <span>
+                    {item.when} · {item.where}
+                  </span>
+                )}
+                <Icon name="out" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <script is:inline>
+        (function () {
+          var el = document.currentScript.parentElement;
+          if (Date.now() > Number(el.dataset.expires)) el.hidden = true;
+        })();
+      </script>
+    </aside>
+  )
+}
+
+<style>
+  .announce {
+    background: var(--band);
+    color: var(--band-ink);
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+
+  .announce[hidden] {
+    display: none;
+  }
+
+  /* Stacked on a phone, the sessions side by side on a tablet, everything on
+     one line on a desktop. The breakpoints leave the current wording some room,
+     so the band keeps its height while the web fonts load. */
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.05rem 2rem;
+    padding-block: 0.45rem;
+  }
+
+  @media (min-width: 74rem) {
+    .inner {
+      flex-flow: row wrap;
+      align-items: baseline;
+    }
+  }
+
+  .headline {
+    padding-block: 0.25rem;
+    font-weight: 600;
+    color: var(--band-accent);
+  }
+
+  .sessions {
+    display: flex;
+    flex-direction: column;
+    gap: 0 1.75rem;
+  }
+
+  @media (min-width: 54rem) {
+    .sessions {
+      flex-flow: row wrap;
+    }
+  }
+
+  /* The padding keeps each link a comfortable touch target when they stack. */
+  a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    padding-block: 0.25rem;
+    text-decoration: none;
+    color: var(--band-mute);
+  }
+
+  b {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--band-ink);
+  }
+
+  .board {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* On a phone the day, the time and the board fit on one line; the session's
+     name stays available to screen readers. */
+  @media (max-width: 30rem) {
+    .session {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  a :global(.icon) {
+    align-self: center;
+    width: 0.7em;
+    height: 0.7em;
+    opacity: 0.7;
+    transition: transform 0.2s var(--ease);
+  }
+
+  a:hover {
+    color: var(--band-ink);
+  }
+
+  a:hover :global(.icon) {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  a:focus-visible {
+    outline-color: var(--band-accent);
+  }
+</style>

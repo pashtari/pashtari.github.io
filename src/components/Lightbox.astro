@@ -1,0 +1,208 @@
+---
+/**
+ * One dialog for every figure. Links marked `data-lightbox` open here; without
+ * JavaScript they simply open the image.
+ */
+import Icon from './Icon.astro';
+---
+
+<dialog class="lightbox" data-lightbox-dialog aria-label="Figure">
+  <div class="sheet">
+    {/* The script puts the image here when a figure is opened. */}
+    <div class="stage" data-stage tabindex="0"></div>
+    <div class="foot">
+      <p class="cap" data-lightbox-caption></p>
+      <form method="dialog">
+        <button class="close" type="submit" aria-label="Close">
+          <Icon name="close" />
+        </button>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .lightbox {
+    --lightbox-room: 94vh;
+    width: min(96vw, 110rem);
+    max-width: none;
+    max-height: var(--lightbox-room);
+    padding: 0;
+    background: #ffffff;
+    color: #0e1437;
+    border: 0;
+    border-radius: 4px;
+    box-shadow: 0 40px 120px -20px rgb(4 7 26 / 0.6);
+    overflow: hidden;
+  }
+
+  .lightbox::backdrop {
+    background: rgb(6 9 30 / 0.78);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+
+  @supports (height: 1dvh) {
+    .lightbox {
+      --lightbox-room: 94dvh;
+    }
+  }
+
+  .lightbox[open] {
+    display: flex;
+  }
+
+  /* Small screens: the whole viewport, with the figure centred. Pinch to zoom. */
+  @media (max-width: 40rem) {
+    .lightbox {
+      --lightbox-room: 100vh;
+      width: 100vw;
+      height: var(--lightbox-room);
+      margin: 0;
+      border-radius: 0;
+    }
+
+    @supports (height: 1dvh) {
+      .lightbox {
+        --lightbox-room: 100dvh;
+      }
+    }
+
+    .stage {
+      display: grid;
+      align-items: center;
+      padding: 0.5rem;
+    }
+  }
+
+  @media (max-width: 40rem) and (orientation: portrait) {
+    .stage :global(img.wide) {
+      width: calc(var(--lightbox-room) * 0.44 * var(--ratio));
+      max-width: none !important;
+      margin-inline: 0;
+    }
+  }
+
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .stage {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: clamp(0.75rem, 2vw, 2rem);
+    cursor: zoom-out;
+  }
+
+  .stage :global(img) {
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 0.6rem 0.6rem clamp(0.75rem, 2vw, 2rem);
+    border-top: 1px solid #e3e6ee;
+  }
+
+  .cap {
+    flex: 1;
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: #3b4264;
+  }
+
+  .close {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    background: none;
+    border: 1px solid #d9dce6;
+    border-radius: 50%;
+    color: #0e1437;
+    font-size: 0.9375rem;
+  }
+
+  .close:hover {
+    background: #f1f2f6;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox[open] {
+      animation: rise 0.28s var(--ease);
+    }
+
+    .lightbox[open]::backdrop {
+      animation: fade 0.28s ease-out;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const caption = dialog.querySelector<HTMLElement>('[data-lightbox-caption]')!;
+    const stage = dialog.querySelector<HTMLElement>('[data-stage]')!;
+    const image = stage.appendChild(document.createElement('img'));
+
+    document.addEventListener('click', (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-lightbox]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      const figure = link.closest('figure');
+      const thumb = figure?.querySelector('img');
+      const width = Number(link.dataset.width);
+      const height = Number(link.dataset.height);
+      const vector = /\.svg($|[?#])/.test(link.href);
+
+      image.removeAttribute('src');
+      if (width && height) {
+        image.width = width;
+        image.height = height;
+        // Never taller than the room the dialog has; a raster never larger than its source.
+        const room = `calc((var(--lightbox-room) - 9rem) * ${width / height})`;
+        image.style.maxWidth = vector ? room : `min(${width}px, ${room})`;
+        // On an upright phone a wide figure is shown taller than it fits, to be panned.
+        image.style.setProperty('--ratio', String(width / height));
+        image.classList.toggle('wide', width / height > 1.6);
+      }
+      image.alt = thumb?.alt ?? '';
+      image.src = link.href;
+      caption.textContent = ['.fig-n', '.caption', '.credit']
+        .map((part) => figure?.querySelector(`figcaption ${part}`)?.textContent ?? '')
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      dialog.showModal();
+      stage.scrollTo(0, 0);
+    });
+
+    // Clicking the backdrop or the stage's empty space closes it.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || event.target === stage || event.target === image) dialog.close();
+    });
+  }
+</script>

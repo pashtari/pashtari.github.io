@@ -1,0 +1,42 @@
+---
+/** A section opening: a hairline, the title and, if given, a short introduction. */
+interface Props {
+  title: string;
+  id: string;
+}
+
+const { title, id } = Astro.props;
+const hasLede = Astro.slots.has('default');
+---
+
+<header class="section-head">
+  <h2 id={`${id}-title`}>{title}</h2>
+  {
+    hasLede && (
+      <p class="lede">
+        <slot />
+      </p>
+    )
+  }
+</header>
+
+<style>
+  .section-head {
+    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  h2 {
+    font-size: var(--step-3);
+    letter-spacing: -0.02em;
+  }
+
+  .lede {
+    max-width: var(--measure);
+    margin-top: 0.75rem;
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+</style>

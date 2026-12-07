@@ -1,0 +1,128 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+import Mark from './Mark.astro';
+
+const updated = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }).format(new Date());
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap inner">
+    <div class="who">
+      <a class="brand" href="/" aria-label={`${site.name}, home`}>
+        <Mark class="mark" />
+        <span>{site.name}</span>
+      </a>
+      <p>
+        {site.role[0]}, {site.affiliation.university}
+      </p>
+    </div>
+
+    <ul class="links">
+      <li><a href={site.links.scholar}>Google Scholar</a></li>
+      <li><a href={site.links.github}>GitHub</a></li>
+      <li><a href={site.links.linkedin}>LinkedIn</a></li>
+      <li><a href={`mailto:${site.email}`}>Email</a></li>
+    </ul>
+  </div>
+  <div class="wrap base">
+    <p>© {year} {site.name}. Updated {updated}.</p>
+    <a href="#top" class="top">
+      Back to top
+      <Icon name="down" class="up" />
+    </a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--band);
+    color: var(--band-mute);
+    font-size: var(--step--1);
+    line-height: 1.55;
+  }
+
+  .inner {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(2.5rem, 2rem + 3vw, 4rem) 2rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--band-ink);
+  }
+
+  .brand :global(.mark) {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .brand :global(.mark rect) {
+    fill: #1b2459;
+  }
+
+  .who p {
+    margin-top: 0.75rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    font-weight: 500;
+  }
+
+  a {
+    color: var(--band-ink);
+    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  }
+
+  a:hover {
+    color: var(--band-accent);
+  }
+
+  a:focus-visible {
+    outline-color: var(--band-accent);
+  }
+
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.1rem 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--band-ink) 14%, transparent);
+    font-size: var(--step--2);
+  }
+
+  .top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    text-decoration: none;
+    color: var(--band-mute);
+  }
+
+  .top :global(.up) {
+    width: 0.8em;
+    height: 0.8em;
+    transform: rotate(180deg);
+  }
+
+  @media (min-width: 52rem) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 3rem;
+    }
+  }
+</style>

@@ -1,0 +1,358 @@
+---
+import { nav, site } from '../data/site';
+import Icon from './Icon.astro';
+import Mark from './Mark.astro';
+
+// On the home page the name is already the hero's title, so the header keeps
+// only the mark until that title has scrolled away.
+const home = Astro.url.pathname === '/';
+---
+
+<header class="site-header" data-header>
+  {
+    /* Set by script, before the name is drawn: without JavaScript the name simply stays. */
+    home && <script is:inline>document.currentScript.parentElement.dataset.hero = 'in';</script>
+  }
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <Mark class="mark" />
+      <span class="brand-name">{site.name}</span>
+    </a>
+
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} data-nav>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="tools">
+      <button class="tool theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+        <Icon name="sun" class="when-dark" />
+        <Icon name="moon" class="when-light" />
+      </button>
+
+      <details class="menu" data-menu>
+        <summary class="tool" aria-label="Menu">
+          <Icon name="menu" class="open" />
+          <Icon name="close" class="shut" />
+        </summary>
+        <nav aria-label="Sections">
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.25s var(--ease);
+  }
+
+  .site-header[data-stuck] {
+    border-bottom-color: var(--rule);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: var(--header-h);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-right: auto;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .brand:hover {
+    color: var(--ink);
+  }
+
+  .brand :global(.mark) {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+  }
+
+  .brand-name {
+    transition:
+      opacity 0.3s var(--ease),
+      transform 0.3s var(--ease);
+  }
+
+  .site-header[data-hero='in'] .brand-name {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+
+  .site-header[data-hero='in'] .brand:focus-visible .brand-name {
+    opacity: 1;
+    transform: none;
+  }
+
+  .primary ul {
+    display: flex;
+    gap: clamp(1rem, 2.2vw, 2rem);
+  }
+
+  .primary a {
+    position: relative;
+    display: block;
+    padding-block: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+
+  .primary a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.1rem 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .primary a:hover,
+  .primary a[aria-current] {
+    color: var(--ink);
+  }
+
+  .primary a:hover::after,
+  .primary a[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .tool {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    cursor: pointer;
+    transition:
+      color 0.18s var(--ease),
+      background-color 0.18s var(--ease);
+  }
+
+  .tool:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+
+  /* Which glyph the theme toggle shows follows the theme in force. */
+  .theme-toggle :global(.when-dark) {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme-toggle :global(.when-dark) {
+      display: block;
+    }
+    :global(:root:not([data-theme='light'])) .theme-toggle :global(.when-light) {
+      display: none;
+    }
+  }
+
+  :global(:root[data-theme='dark']) .theme-toggle :global(.when-dark) {
+    display: block;
+  }
+
+  :global(:root[data-theme='dark']) .theme-toggle :global(.when-light) {
+    display: none;
+  }
+
+  /* The small-screen menu */
+  .menu {
+    display: none;
+  }
+
+  .menu summary {
+    list-style: none;
+  }
+
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu :global(.shut),
+  .menu[open] :global(.open) {
+    display: none;
+  }
+
+  .menu[open] :global(.shut) {
+    display: block;
+  }
+
+  .menu nav {
+    position: absolute;
+    inset: 100% 0 auto 0;
+    padding: 0.5rem var(--gutter) 1.5rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 24px 40px -28px rgb(14 20 55 / 0.35);
+  }
+
+  .menu li + li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .menu nav a {
+    display: block;
+    padding: 0.95rem 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  @media (max-width: 51.99rem) {
+    .primary {
+      display: none;
+    }
+
+    .menu {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  // A hairline under the header once the page has scrolled.
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (header) {
+    const onScroll = () => header.toggleAttribute('data-stuck', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // On the home page, the name joins the mark once the hero's title is gone.
+  if (header?.dataset.hero) {
+    const title = document.getElementById('hero-title');
+    if (title && 'IntersectionObserver' in window) {
+      new IntersectionObserver(
+        ([entry]) => {
+          header.dataset.hero = entry.isIntersecting ? 'in' : 'out';
+        },
+        { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` },
+      ).observe(title);
+    } else {
+      header.dataset.hero = 'out';
+    }
+  }
+
+  // Theme: follow the system until the visitor chooses, then remember the choice.
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const current = () => root.dataset.theme ?? (systemDark.matches ? 'dark' : 'light');
+  const paint = () => {
+    // Once the visitor has chosen, the browser chrome follows the choice too.
+    if (root.dataset.theme) {
+      const color = current() === 'dark' ? '#0b1030' : '#f6f7f9';
+      document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+        meta.content = color;
+      });
+    }
+    toggle?.setAttribute('aria-pressed', String(current() === 'dark'));
+  };
+  toggle?.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* private mode: the choice lasts for this page only */
+    }
+    paint();
+  });
+  systemDark.addEventListener('change', paint);
+  paint();
+
+  // The small-screen menu closes after a choice, on Escape, and on outside clicks.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+  if (menu) {
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('nav a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+  }
+
+  // Mark the section in view in the navigation.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+  const targets = links
+    .map((link) => document.getElementById(link.hash.slice(1)))
+    .filter((el): el is HTMLElement => el !== null);
+  if (targets.length && 'IntersectionObserver' in window) {
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        const active = targets.find((el) => visible.has(el.id))?.id;
+        for (const link of links) {
+          if (link.hash === `#${active}`) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    targets.forEach((el) => observer.observe(el));
+  }
+</script>

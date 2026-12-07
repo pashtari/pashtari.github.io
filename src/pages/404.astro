@@ -1,0 +1,74 @@
+---
+import Icon from '../components/Icon.astro';
+import { nav } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found · Pooya Ashtari" description="This page does not exist." noindex>
+  <section class="missing wrap" aria-labelledby="missing-title">
+    <p class="caps">Error 404</p>
+    <h1 id="missing-title">This page is outside the span of the basis.</h1>
+    <p class="lede">The address may have changed, or it never existed. Everything on this site is one page:</p>
+    <ul>
+      <li>
+        <a href="/">
+          Home
+          <Icon name="right" />
+        </a>
+      </li>
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href}>
+              {item.label}
+              <Icon name="right" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .missing {
+    min-height: 62vh;
+    padding-block: clamp(4rem, 3rem + 8vw, 9rem);
+  }
+
+  .caps {
+    color: var(--accent);
+  }
+
+  h1 {
+    max-width: 14em;
+    margin-top: 1rem;
+    font-size: var(--step-3);
+  }
+
+  .lede {
+    max-width: var(--measure);
+    margin-top: 1.5rem;
+    color: var(--ink-soft);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
+    margin-top: 1.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+  }
+
+  a :global(.icon) {
+    width: 0.75em;
+    height: 0.75em;
+  }
+</style>
