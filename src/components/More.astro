@@ -1,0 +1,124 @@
+---
+/**
+ * The longer part of an item, folded away behind "Show more". It is a native
+ * <details> element, so it works without JavaScript and opens by itself when
+ * the browser's find-in-page lands inside it.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  /** What the details are about, for screen readers. */
+  about: string;
+  /** Repeat "Show less" at the end: for details long enough to scroll through. */
+  long?: boolean;
+}
+
+const { about, long = false } = Astro.props;
+---
+
+<details class="more" data-more>
+  <summary>
+    <span class="closed">Show more</span>
+    <span class="open">Show less</span>
+    <span class="visually-hidden"> about {about}</span>
+    <Icon name="down" />
+  </summary>
+  <div class="body">
+    <slot />
+  </div>
+  {
+    long && (
+      <p class="end">
+        <button type="button" data-less>
+          Show less
+          <span class="visually-hidden"> about {about}</span>
+          <Icon name="down" class="up" />
+        </button>
+      </p>
+    )
+  }
+</details>
+
+<style>
+  .more {
+    margin-top: 1.5rem;
+  }
+
+  summary,
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.5em 0.9em 0.5em 1em;
+    background: none;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    transition:
+      border-color 0.18s var(--ease),
+      color 0.18s var(--ease);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover,
+  button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  summary :global(.icon),
+  button :global(.icon) {
+    width: 0.78em;
+    height: 0.78em;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .more[open] summary :global(.icon),
+  button :global(.up) {
+    transform: rotate(180deg);
+  }
+
+  .open,
+  .more[open] .closed {
+    display: none;
+  }
+
+  .more[open] .open {
+    display: inline;
+  }
+
+  .body {
+    display: grid;
+    gap: clamp(2rem, 1.5rem + 2vw, 3rem);
+    margin-top: 1.5rem;
+    padding-top: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .end {
+    margin-top: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  }
+</style>
+
+<script>
+  // The button at the end folds the details and returns to where they began.
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-less]')) {
+    button.addEventListener('click', () => {
+      const details = button.closest('details');
+      const summary = details?.querySelector('summary');
+      if (!details || !summary) return;
+      details.open = false;
+      summary.focus({ preventScroll: true });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      summary.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+</script>

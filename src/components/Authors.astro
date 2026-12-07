@@ -1,0 +1,49 @@
+---
+/**
+ * An author line. The site's owner is set in full ink; the rest are softer.
+ * The markup is kept on one line on purpose: any whitespace between a name,
+ * its superscripts and the comma would show up as a space.
+ */
+interface Person {
+  name: string;
+  me?: boolean;
+  equal?: boolean;
+  aff?: number;
+}
+
+interface Props {
+  authors: readonly Person[];
+  /** Show affiliation indices as superscripts. */
+  indices?: boolean;
+}
+
+const { authors, indices = false } = Astro.props;
+const last = authors.length - 1;
+---
+
+<span class="authors">{authors.map((author, i) => (<><span class="author"><span class:list={{ me: author.me }}>{author.name}</span>{author.equal && <sup title="Equal contribution">*</sup>}{indices && author.aff && <sup>{author.aff}</sup>}{i < last && ','}</span>{i < last && ' '}</>))}</span>
+
+<style>
+  .authors {
+    color: var(--ink-mute);
+  }
+
+  /* A name never breaks away from its superscripts or its comma. */
+  .author {
+    white-space: nowrap;
+  }
+
+  .me {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+    text-decoration-color: var(--accent-graphic);
+  }
+
+  sup {
+    font-size: 0.68em;
+    line-height: 0;
+    margin-left: 0.1em;
+  }
+</style>

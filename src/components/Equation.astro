@@ -1,0 +1,46 @@
+---
+/**
+ * An equation typeset by scripts/build_equations.py, inlined so that it takes
+ * the text color and scales with the font size.
+ */
+interface Props {
+  /** File name in src/assets/equations, without the extension. */
+  name: string;
+  /** How a screen reader should say it. Omit for decoration. */
+  label?: string;
+  class?: string;
+}
+
+const files = import.meta.glob<string>('../assets/equations/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+const { name, label, class: className } = Astro.props;
+const svg = files[`../assets/equations/${name}.svg`];
+if (!svg) throw new Error(`Unknown equation "${name}". Add it to scripts/build_equations.py.`);
+---
+
+{
+  label ? (
+    <span class:list={['equation', className]} role="img" aria-label={label} set:html={svg} />
+  ) : (
+    <span class:list={['equation', className]} aria-hidden="true" set:html={svg} />
+  )
+}
+
+<style>
+  .equation {
+    display: inline-block;
+    line-height: 0;
+    vertical-align: middle;
+  }
+
+  .equation :global(svg) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+</style>
