@@ -40,6 +40,11 @@ export const timeline: Entry[] = [
 
 export const honours: Entry[] = [
   {
+    period: '2026',
+    title: 'Gold Reviewer Award, ICML 2026',
+    place: 'International Conference on Machine Learning: among the top reviewers, by area-chair ratings',
+  },
+  {
     period: '2022',
     title: 'Third place, ISLES 2022',
     place: 'MICCAI challenge on ischemic stroke lesion segmentation, with Factorizer',
