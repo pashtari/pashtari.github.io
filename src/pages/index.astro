@@ -1,0 +1,57 @@
+---
+import { getImage } from 'astro:assets';
+import headshot from '../assets/portrait/headshot.jpg';
+import Background from '../components/Background.astro';
+import Contact from '../components/Contact.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import Publications from '../components/Publications.astro';
+import Research from '../components/Research.astro';
+import { interests } from '../data/background';
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+
+// A square crop of the portrait for search engines' knowledge panels.
+const picture = await getImage({ src: headshot, width: 800, height: 800, fit: 'cover', position: 'top', format: 'jpeg', quality: 86 });
+
+const person = {
+  '@type': 'Person',
+  '@id': `${site.url}/#person`,
+  name: site.name,
+  url: site.url,
+  image: new URL(picture.src, site.url).href,
+  email: `mailto:${site.email}`,
+  jobTitle: site.role[0],
+  description: site.description,
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: site.affiliation.university,
+    url: site.affiliation.universityUrl,
+  },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'KU Leuven' },
+    { '@type': 'CollegeOrUniversity', name: 'Université Claude Bernard Lyon 1' },
+    { '@type': 'CollegeOrUniversity', name: 'Sharif University of Technology' },
+  ],
+  knowsAbout: interests,
+  sameAs: Object.values(site.links),
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: site.url,
+  name: `${site.name} · ${site.role[1]}`,
+  inLanguage: 'en',
+  mainEntity: person,
+};
+---
+
+<Base jsonLd={jsonLd}>
+  <Hero />
+  <Research />
+  <Publications />
+  <Projects />
+  <Background />
+  <Contact />
+</Base>
