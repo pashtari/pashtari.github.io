@@ -1,0 +1,236 @@
+---
+import { publications } from '../data/publications';
+import { site } from '../data/site';
+import Authors from './Authors.astro';
+import Icon from './Icon.astro';
+import ResourceLinks from './ResourceLinks.astro';
+import SectionHead from './SectionHead.astro';
+
+const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+---
+
+<section class="section" id="publications" aria-labelledby="publications-title">
+  <div class="wrap">
+    <SectionHead id="publications" title="Selected publications" />
+
+    <div class="years">
+      {
+        years.map((year) => (
+          <section class="year" aria-labelledby={`year-${year}`}>
+            <h3 id={`year-${year}`}>{year}</h3>
+            <ol>
+              {publications
+                .filter((p) => p.year === year)
+                .map((pub) => (
+                  <li class="pub">
+                    <h4>{pub.links[0] ? <a href={pub.links[0].href}>{pub.title}</a> : pub.title}</h4>
+                    <p class="authors">
+                      {pub.authorsShort ? (
+                        <span class="short">
+                          {pub.authorsShort.before.join(', ')}, …, <span class="me">{site.name}</span>, …,{' '}
+                          {pub.authorsShort.after.join(', ')}
+                          <span class="count"> ({pub.authorsShort.total} authors)</span>
+                        </span>
+                      ) : (
+                        <Authors authors={pub.authors} />
+                      )}{pub.etAl && <span class="short">, …</span>}
+                      {pub.authors.some((a) => a.equal) && <span class="equal">* equal contribution</span>}
+                    </p>
+                    <p class="venue">
+                      <cite>{pub.venue}</cite>{pub.detail && <span class="detail"><span class="sep">, </span>{pub.detail}</span>}
+                    </p>
+                    <ResourceLinks links={pub.links} about={pub.title} />
+                  </li>
+                ))}
+            </ol>
+          </section>
+        ))
+      }
+    </div>
+
+    <p class="all">
+      <a href={site.links.scholar}>
+        All publications on Google Scholar
+        <Icon name="out" />
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .year {
+    display: grid;
+    gap: 0.5rem 2rem;
+    padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .year:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  h3 {
+    font-size: var(--step-0);
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--ink-mute);
+  }
+
+  ol {
+    display: grid;
+    gap: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  }
+
+  h4 {
+    max-width: 30em;
+    font-size: var(--step-1);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h4 a {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+    transition:
+      background-size 0.3s var(--ease),
+      color 0.18s var(--ease);
+  }
+
+  h4 a:hover {
+    background-size: 100% 1px;
+  }
+
+  .authors {
+    max-width: 44rem;
+    margin-top: 0.4rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .short {
+    color: var(--ink-mute);
+  }
+
+  .short .me {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+    text-decoration-color: var(--accent-graphic);
+  }
+
+  .venue {
+    margin-top: 0.2rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    font-variant-numeric: lining-nums;
+  }
+
+  .venue cite {
+    color: var(--ink);
+  }
+
+  .equal {
+    margin-left: 0.6em;
+    font-size: var(--step--2);
+    color: var(--ink-mute);
+    white-space: nowrap;
+  }
+
+  .pub :global(.links) {
+    margin-top: 0.6rem;
+    font-size: var(--step--1);
+  }
+
+  .all {
+    padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border-top: 1px solid var(--rule);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .all a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+  }
+
+  .all :global(.icon) {
+    width: 0.72em;
+    height: 0.72em;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .all a:hover :global(.icon) {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  @media (min-width: 52rem) {
+    .year {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    h3 {
+      grid-column: 1 / span 2;
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+      align-self: start;
+    }
+
+    ol {
+      grid-column: 3 / -1;
+    }
+  }
+
+  /* Wide screens: the venue moves to a column of its own, so the list can be
+     read down the right-hand side by where the work appeared. */
+  @media (min-width: 68rem) {
+    .pub {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+      grid-template-areas:
+        'title venue'
+        'authors venue'
+        'links venue';
+      grid-template-rows: auto auto 1fr;
+      column-gap: 2.5rem;
+    }
+
+    h4 {
+      grid-area: title;
+      align-self: baseline;
+    }
+
+    .authors {
+      grid-area: authors;
+    }
+
+    .pub :global(.links) {
+      grid-area: links;
+      align-self: start;
+    }
+
+    .venue {
+      grid-area: venue;
+      align-self: baseline;
+      margin-top: 0;
+      line-height: 1.5;
+    }
+
+    .venue .sep {
+      display: none;
+    }
+
+    .venue .detail {
+      display: block;
+      margin-top: 0.3rem;
+      font-size: var(--step--1);
+      line-height: 1.4;
+      color: var(--ink-mute);
+    }
+  }
+</style>

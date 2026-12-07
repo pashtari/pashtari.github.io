@@ -1,0 +1,166 @@
+{
+  "profile": "https://scholar.google.com/citations?user=bzw1hJgAAAAJ",
+  "updated": "2026-12-05",
+  "works": [
+    {
+      "id": "p__nRnzSRKYC",
+      "title": "Deconver for Stroke Lesion Segmentation",
+      "authors": "N Vyncke, S Noei, G Jurman, A Pizurica, P Ashtari",
+      "venue": "Stroke and neurovascular diseases Workshop on Imaging and Treatment …",
+      "year": 2026,
+      "citations": 0
+    },
+    {
+      "id": "BUYA1_V_uYcC",
+      "title": "Deep learning-based image compression for wireless communications: impacts on robustness, throughput, and latency",
+      "authors": "M Naseri, P Ashtari, M Seif, E De Poorter, HV Poor, A Shahid",
+      "venue": "npj Wireless Technology 2 (1), 14",
+      "year": 2026,
+      "citations": 10
+    },
+    {
+      "id": "zLWjf1WUPmwC",
+      "title": "FUTON: Fourier Tensor Network for Implicit Neural Representations",
+      "authors": "P Ashtari, P Behmandpoor, N Deligiannis, A Pizurica",
+      "venue": "arXiv preprint arXiv:2602.13414",
+      "year": 2026,
+      "citations": 2
+    },
+    {
+      "id": "4MWp96NkSFoC",
+      "title": "LARGO: Low-Rank Hypernetwork for Handling Missing Modalities",
+      "authors": "N Vyncke, P Ashtari, A Pižurica",
+      "venue": "arXiv preprint arXiv:2605.06086",
+      "year": 2026,
+      "citations": 0
+    },
+    {
+      "id": "BwyfMAYsbu0C",
+      "title": "Neural Field Fourier Token Mixers for Medical Image Segmentation",
+      "authors": "N Vyncke, P Ashtari, A Pizurica",
+      "venue": "Off-Grid: 1st Workshop on Continuous Representations and Grid-Free Methods …",
+      "year": 2026,
+      "citations": 0
+    },
+    {
+      "id": "epqYDVWIO7EC",
+      "title": "Right Patient, Right Specialist, Right Time: Retrieval Augmented Generation for Specialty Referral Routing",
+      "authors": "FN Haredasht, E Goh, V Ravi, P Ashtari, Y Jiang, N Yuldashev, F Grolleau, ...",
+      "venue": "AMIA Annual Symposium Proceedings 2025, 443",
+      "year": 2026,
+      "citations": 0
+    },
+    {
+      "id": "PELIpwtuRlgC",
+      "title": "Deconver: A deconvolutional network for medical image segmentation",
+      "authors": "P Ashtari, S Noei, FN Haredasht, JH Chen, G Jurman, A Pižurica, ...",
+      "venue": "IEEE Journal of Biomedical and Health Informatics",
+      "year": 2025,
+      "citations": 3
+    },
+    {
+      "id": "evX43VCCuoAC",
+      "title": "DeepISLES: a clinically validated ischemic stroke segmentation model from the ISLES'22 challenge",
+      "authors": "E De La Rosa, M Reyes, SL Liew, A Hutton, R Wiest, J Kaesmacher, ...",
+      "venue": "Nature communications 16 (1), 7357",
+      "year": 2025,
+      "citations": 89
+    },
+    {
+      "id": "-_dYPAW6P2MC",
+      "title": "Predicting treatment retention in medication for opioid use disorder: a machine learning approach using NLP and LLM-derived clinical features",
+      "authors": "F Nateghi Haredasht, I Lopez, S Tate, P Ashtari, MM Chan, D Kulkarni, ...",
+      "venue": "Journal of the American Medical Informatics Association 32 (12), 1865-1876",
+      "year": 2025,
+      "citations": 13
+    },
+    {
+      "id": "z_wVstp3MssC",
+      "title": "Quantization-aware matrix factorization for low bit rate image compression",
+      "authors": "P Ashtari, P Behmandpoor, FN Haredasht, JH Chen, P Patrinos, ...",
+      "venue": "Information Sciences, 122646",
+      "year": 2025,
+      "citations": 3
+    },
+    {
+      "id": "OU6Ihb5iCvQC",
+      "title": "Brain Lesion Segmentation and Detection on Multi-parametric MRI Data: Marrying Deep Learning with Low-rank Factorization",
+      "authors": "P Ashtari, S Van Huffel, D Sappey-Marinier, F Maes",
+      "venue": "",
+      "year": 2023,
+      "citations": 1
+    },
+    {
+      "id": "-f6ydRqryjwC",
+      "title": "Factorizer: A scalable interpretable approach to context modeling for medical image segmentation",
+      "authors": "P Ashtari, DM Sima, L De Lathauwer, D Sappey-Marinier, F Maes, ...",
+      "venue": "Medical image analysis 84, 102706",
+      "year": 2023,
+      "citations": 85
+    },
+    {
+      "id": "LPZeul_q3PIC",
+      "title": "Segmentation et détection de lésions cérébrales combinant apprentissage profond et factorisation à partir d'IRM multi-paramétriques",
+      "authors": "P Ashtari",
+      "venue": "Université Claude Bernard-Lyon I; Katholieke Universiteit Leuven (Brabant …",
+      "year": 2023,
+      "citations": 0
+    },
+    {
+      "id": "TFP_iSt0sucC",
+      "title": "A Kernel Based Multilinear SVD Approach for Multiple Sclerosis Profiles Classification.",
+      "authors": "B Barile, P Ashtari, F Durand-Dubief, F Maes, D Sappey-Marinier, ...",
+      "venue": "ESANN",
+      "year": 2022,
+      "citations": 0
+    },
+    {
+      "id": "RHpTSmoSYBkC",
+      "title": "Classification of multiple sclerosis clinical profiles using machine learning and grey matter connectome",
+      "authors": "B Barile, P Ashtari, C Stamile, A Marzullo, F Maes, F Durand-Dubief, ...",
+      "venue": "Frontiers in Robotics and AI 9, 926255",
+      "year": 2022,
+      "citations": 26
+    },
+    {
+      "id": "bEWYMUwI8FkC",
+      "title": "New multiple sclerosis lesion segmentation and detection using pre-activation U-Net",
+      "authors": "P Ashtari, B Barile, S Van Huffel, D Sappey-Marinier",
+      "venue": "Frontiers in Neuroscience 16, 975862",
+      "year": 2022,
+      "citations": 46
+    },
+    {
+      "id": "hqOjcs7Dif8C",
+      "title": "Low-rank convolutional networks for brain tumor segmentation",
+      "authors": "P Ashtari, F Maes, S Van Huffel",
+      "venue": "International MICCAI Brainlesion Workshop, 470-480",
+      "year": 2020,
+      "citations": 11
+    },
+    {
+      "id": "u-x6o8ySG0sC",
+      "title": "Supervised fuzzy partitioning",
+      "authors": "P Ashtari, FN Haredasht, H Beigy",
+      "venue": "Pattern Recognition 97, 107013",
+      "year": 2020,
+      "citations": 9
+    },
+    {
+      "id": "u5HHmVD_uO8C",
+      "title": "Classification of eeg signals using the spatio-temporal feature selection via the elastic net",
+      "authors": "S Noei, P Ashtari, M Jahed, BV Vahdat",
+      "venue": "2016 23rd Iranian Conference on Biomedical Engineering and 2016 1st …",
+      "year": 2016,
+      "citations": 7
+    },
+    {
+      "id": "VLnqNzywnoUC",
+      "title": "ezequieldlrosa/DeepIsles: Base v1. 1",
+      "authors": "E de la Rosa, M Reyes, L Sook-Lei, A Hutton, R Wiest, K Johannes, ...",
+      "venue": "Zenodo",
+      "year": 0,
+      "citations": 0
+    }
+  ]
+}
