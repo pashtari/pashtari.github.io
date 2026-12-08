@@ -1,0 +1,340 @@
+% Curriculum vitae of Pooya Ashtari.
+% Build it from the root of the repository with  npm run cv : pdfLaTeX through latexmk, and the PDF is
+% moved to public/pooya-ashtari-cv.pdf, which the site links to. In this folder,  latexmk -pdf cv.tex
+% builds it alone.
+% Two pages on A4. The first is full and the second has room for a few more lines:
+% after an edit, check that the PDF still has two pages.
+\documentclass[10pt,a4paper]{extarticle}
+
+% ---------------------------------------------------------------- personal data
+% Edit these and the header follows.
+\newcommand{\cvname}{Pooya Ashtari}
+\newcommand{\cvtitle}{Postdoctoral Researcher, Ghent University}
+\newcommand{\cvfield}{Deep Learning and Computer Vision}
+\newcommand{\cvlocation}{Palo Alto, CA}
+\newcommand{\cvworkauth}{Authorized to work in the US and the EU without visa sponsorship}
+\newcommand{\cvemail}{pooya.ashtari@ugent.be}
+\newcommand{\cvphone}{+1 (650) 279-2370}
+\newcommand{\cvhomepage}{pashtari.github.io}
+\newcommand{\cvscholar}{https://scholar.google.com/citations?user=bzw1hJgAAAAJ}
+\newcommand{\cvgithub}{https://github.com/pashtari}
+\newcommand{\cvlinkedin}{https://www.linkedin.com/in/pooya-ashtari}
+
+% ---------------------------------------------------------------------- set-up
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+% Text that copies and parses correctly: applicant tracking systems read the PDF.
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% Source Sans and Source Code; Helvetica where they are not installed.
+\IfFileExists{sourcesanspro.sty}
+  {\usepackage[default,semibold,scaled=0.97]{sourcesanspro}}
+  {\usepackage[scaled=0.9]{helvet}\renewcommand{\familydefault}{\sfdefault}}
+\IfFileExists{sourcecodepro.sty}{\usepackage[scaled=0.88]{sourcecodepro}}{}
+
+\usepackage[a4paper,top=11mm,bottom=11mm,left=16mm,right=16mm]{geometry}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{14182B}
+\definecolor{accent}{HTML}{1F3A8A}
+\definecolor{muted}{HTML}{555B6B}
+\definecolor{hair}{HTML}{C5CAD4}
+
+\hypersetup{
+  colorlinks=true, urlcolor=accent, linkcolor=accent,
+  pdftitle={\cvname\ \textendash\ Curriculum Vitae}, pdfdisplaydoctitle=true,
+  pdfauthor={\cvname},
+  pdfsubject={Curriculum vitae},
+  pdfkeywords={deep learning, computer vision, neural fields, implicit neural representations,
+    multimodal learning, efficient architectures, medical image analysis}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.04}
+\color{ink}
+\raggedbottom
+% One word space after a period or a colon, as in most modern typesetting.
+\frenchspacing
+% Justified text with few broken words, and no line break after a hyphen that is part of a word:
+% text extracted from the PDF would otherwise lose it ("retrievalaugmented").
+\hyphenpenalty=2500
+\exhyphenpenalty=10000
+\tolerance=1600
+\emergencystretch=1.5em
+
+% Section headings: letterspaced capitals in the accent color over a hairline.
+\titleformat{\section}
+  {\color{accent}\fontsize{8.6}{10}\selectfont\bfseries}
+  {}{0pt}{\textls[70]}
+  [{\vspace{-0.6em}\color{hair}\rule{\linewidth}{0.5pt}}]
+\titlespacing*{\section}{0pt}{0.75em}{0.3em}
+% Starts a new page when less than the given height is left on the current one. It keeps a heading
+% with the text under it, and it starts the publications on the second page without forcing a break:
+% if the first page ever runs over, they follow its last lines instead of leaving a gap.
+\newcommand{\newpageunless}[1]{\par
+  \dimen0=\pagegoal \advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax \newpage \fi}
+\newcommand{\cvsection}[1]{\newpageunless{3\baselineskip}\section{\MakeUppercase{#1}}}
+
+% Lists.
+\setlist[itemize]{leftmargin=1.0em, labelsep=0.45em, itemsep=0.08em, topsep=0.18em,
+  parsep=0pt, partopsep=0pt, label={\color{muted}\raisebox{0.1em}{\scriptsize\textbullet}}}
+\setlist[enumerate]{leftmargin=1.95em, labelsep=0.4em, itemsep=0.1em, topsep=0.15em,
+  parsep=0pt, partopsep=0pt, label={\color{muted}[\arabic*]}}
+
+% An entry: role, organization, dates, and a second line (group, place), set ragged right so that a
+% longer one, such as the thesis title, needs neither stretched spaces nor a broken word.
+\newcommand{\entry}[4]{%
+  \par\vspace{0.42em}%
+  {\bfseries #1}, #2\hfill{\color{muted}#3}\par
+  \if\relax\detokenize{#4}\relax\else{\color{muted}\raggedright#4\par}\fi}
+% Removes the space above the first entry of a section.
+\newcommand{\first}{\vspace{-0.42em}}
+
+% Small helpers.
+\newcommand{\me}{\textbf{P.~Ashtari}}
+\newcommand{\venue}[1]{\textit{#1}}
+\newcommand{\topvenue}[1]{\textbf{#1}}
+\newcommand{\lead}[1]{\textbf{#1}}
+\newcommand{\sep}{\hspace{0.5em}{\color{hair}\textbar}\hspace{0.5em}}
+\newcommand{\pubgroup}[1]{\par\vspace{0.45em}{\bfseries #1}\par}
+\newcommand{\lnk}[2]{\href{#1}{#2}}
+\newcommand{\x}{\texttimes}
+\newcommand{\yr}[1]{\hfill{\color{muted}#1}}
+
+\begin{document}
+
+% ---------------------------------------------------------------------- header
+{\fontsize{22}{24}\selectfont\bfseries \cvname}\par
+\vspace{0.4em}
+{\fontsize{10.5}{12.5}\selectfont \cvtitle\sep \cvfield}\par
+\vspace{0.35em}
+{\color{muted}%
+\cvlocation\sep \cvworkauth\par
+\href{mailto:\cvemail}{\cvemail}\sep
+\cvphone\sep
+\href{https://\cvhomepage}{\cvhomepage}\sep
+\href{\cvscholar}{Google Scholar}\sep
+\href{\cvgithub}{GitHub}\sep
+\href{\cvlinkedin}{LinkedIn}}\par
+
+% --------------------------------------------------------------------- summary
+\cvsection{Summary}
+Deep learning researcher (PhD 2023, three years of postdoctoral research) building neural architectures that
+are efficient and expressive by design. I bring mathematical structure, such as low-rank tensor factorization,
+Fourier analysis, and unrolled optimization, into models for visual representation learning, neural fields,
+multimodal learning, and computational imaging, with applications in healthcare. Highlights include two
+NeurIPS 2026 papers (one as first author, one with a PhD student I~co-supervise), first-author articles in
+\textit{Medical Image Analysis}, \textit{IEEE JBHI}, and \textit{Pattern Recognition}, first- and third-place
+finishes in MICCAI challenges, and four open-source PyTorch libraries.
+
+\vspace{0.3em}
+\lead{Research interests:} implicit neural representations, 3D reconstruction and novel view synthesis,
+efficient and interpretable architectures, multimodal and foundation models, low-rank and tensor methods,
+inverse problems, medical image analysis.
+
+% ------------------------------------------------------------------ experience
+\cvsection{Experience}
+\first
+\entry{Postdoctoral Researcher}{Ghent University}{Mar 2025 -- Feb 2027}
+  {Group for Artificial Intelligence and Sparse Modelling (GAIM), with Prof.\ Aleksandra Pižurica \textperiodcentered\ Ghent, Belgium}
+\begin{itemize}
+  \item \lead{FUTON (NeurIPS 2026, first author).} Proposed an implicit neural representation that models a
+    signal as a generalized Fourier series with low-rank tensor coefficients, with error bounds computable
+    before training. At matched model size it has the best average quality against 12 baselines, including
+    SIREN, Instant-NGP, and TensoRF, on images, 3D occupancy, and radiance fields, and reaches the strongest
+    baseline's final quality 4--34\x\ sooner. Released in \lnk{https://github.com/pashtari/inro}{Inro}, a
+    pip-installable PyTorch library that puts FUTON and the major baselines behind one interface.
+  \item \lead{LARGO (NeurIPS 2026, with a PhD student I co-supervise).} Conceived the method and wrote the
+    codebase: a low-rank hypernetwork that stores the kernels of every missing-modality model as one tensor,
+    so a single 22.6M-parameter network replaces 15 dedicated models (338.6M parameters). It ranks first in
+    47 of 52 configurations on BraTS 2018 and ISLES 2022.
+  \item \lead{Deconver (IEEE JBHI 2026, first author).} Introduced a nonnegative deconvolution layer with a
+    provably monotonic update as a replacement for self-attention: state-of-the-art accuracy on five 2D and 3D
+    segmentation benchmarks with up to 90\% fewer FLOPs than leading CNN and Transformer baselines.
+  \item \lead{Mentoring and collaboration.} Co-supervise two PhD students and an MSc student (LARGO at NeurIPS
+    2026 and two MICCAI 2026 workshop papers, one as senior author); collaborate with Stanford University,
+    VUB--imec, and Fondazione Bruno Kessler.
+\end{itemize}
+
+\entry{Postdoctoral Researcher}{KU Leuven}{Nov 2023 -- Feb 2025}
+  {STADIUS Center, Department of Electrical Engineering (ESAT) \textperiodcentered\ Leuven, Belgium}
+\begin{itemize}
+  \item \lead{QMF (Information Sciences 2026, co-first author).} Developed a matrix factorization for image
+    compression whose factors are bounded integers, so quantization is part of the low-rank approximation.
+    Outperforms JPEG below 0.25 bits per pixel on Kodak and CLIC 2024, with over 5 points higher ImageNet
+    top-1 accuracy on the compressed images.
+  \item \lead{Clinical machine learning.} Contributed to two studies led at Stanford University:
+    retrieval-augmented generation for routing specialty referrals (AMIA 2025) and prediction of treatment
+    retention from LLM-derived clinical features (JAMIA 2025).
+\end{itemize}
+
+\entry{Doctoral Researcher, Marie Skłodowska-Curie Fellow}{KU Leuven and University of Lyon}{Jun 2019 -- Nov 2023}
+  {STADIUS (Leuven, Belgium) and CREATIS (Lyon, France), within the European training network INSPiRE-MED}
+\begin{itemize}
+  \item \lead{Factorizer (Medical Image Analysis 2023, first author).} Formulated nonnegative matrix
+    factorization as a differentiable layer that models global context in 3D scans at linear cost: a scalable,
+    interpretable alternative to self-attention.
+  \item \lead{Challenges.} First place on two leaderboards of the MICCAI MSSEG-2 challenge on new multiple
+    sclerosis lesions (2021, 24 teams). Third place in the MICCAI ISLES 2022 stroke lesion challenge (20
+    teams) with a Factorizer-based solution, now one of the three models ensembled in DeepISLES, a clinically
+    validated segmentation tool (Nature Communications 2025).
+  \item \lead{Research stays and mentoring.} Six months at CREATIS, Lyon; an industry visit at icometrix,
+    Leuven, testing the MSSEG-2 model on clinical cases; supervised two MSc theses in artificial intelligence.
+\end{itemize}
+
+% ------------------------------------------------------------------- education
+\cvsection{Education}
+\first
+\entry{Dual PhD in Electrical Engineering}{KU Leuven, Belgium, and University of Lyon, France}{2019 -- 2023}
+  {Thesis: \textit{Brain Lesion Segmentation and Detection on Multi-parametric MRI Data: Marrying Deep Learning
+  with Low-rank Factorization}. Advisors: Sabine Van Huffel, Frederik Maes, and Dominique Sappey-Marinier.}
+% Left out for space: "Research assistant, Biomedical Signal and Image Processing Laboratory; thesis on
+% ensemble clustering of fMRI time series."
+\entry{MSc in Electrical Engineering}{Sharif University of Technology, Tehran, Iran}{2014 -- 2017}{}
+\entry{BSc in Electrical Engineering}{University of Zanjan, Zanjan, Iran}{2007 -- 2012}{}
+
+% ---------------------------------------------------------------------- skills
+\cvsection{Skills}
+\begin{itemize}
+  \item \lead{Programming:} Python, C++, R, SQL.\quad
+    \lead{Deep learning:} PyTorch, JAX, MONAI.\quad
+    \lead{Tools:} Git, Docker, HPC GPU clusters, LaTeX.
+  \item \lead{Languages:} English (advanced), Persian (native), Turkish and Azerbaijani (advanced).
+\end{itemize}
+
+% ---------------------------------------------------------------- publications
+\newpageunless{12\baselineskip}
+\cvsection{Publications}
+{\small
+\pubgroup{Conference papers}
+\begin{enumerate}
+  \item \me, P.~Behmandpoor, N.~Deligiannis, and A.~Pižurica.
+    FUTON: Fourier Tensor Networks for Implicit Neural Representations.
+    \topvenue{NeurIPS}, 2026.
+    [\lnk{https://arxiv.org/abs/2602.13414}{paper}, \lnk{https://pashtari.github.io/inro/}{project}, \lnk{https://github.com/pashtari/inro}{code}]
+  \item N.~Vyncke, \me, and A.~Pižurica.
+    LARGO: Low-Rank Hypernetwork for Handling Missing Modalities.
+    \topvenue{NeurIPS}, 2026.
+    [\lnk{https://arxiv.org/abs/2605.06086}{paper}, \lnk{https://github.com/nielsvyncke/LARGO}{code}]
+  \item F.~Nateghi Haredasht, E.~Goh, V.~Ravi, \me, Y.~Jiang, N.~Yuldashev, F.~Grolleau, et al.
+    Right Patient, Right Specialist, Right Time: Retrieval Augmented Generation for Specialty Referral Routing.
+    \venue{AMIA Annual Symposium Proceedings}, 443--450, 2025.
+    [\lnk{https://pmc.ncbi.nlm.nih.gov/articles/PMC12919621/}{paper}]
+  \item B.~Barile, \me, F.~Durand-Dubief, F.~Maes, D.~Sappey-Marinier, et al.
+    A Kernel Based Multilinear SVD Approach for Multiple Sclerosis Profiles Classification.
+    \venue{ESANN}, 2022.
+  \item S.~Noei, \me, M.~Jahed, and B.~V.~Vahdat.
+    Classification of EEG Signals Using the Spatio-Temporal Feature Selection via the Elastic Net.
+    \venue{Iranian Conference on Biomedical Engineering (ICBME)}, 232--236, 2016.
+    [\lnk{https://doi.org/10.1109/ICBME.2016.7890962}{paper}]
+\end{enumerate}
+
+\pubgroup{Journal articles}
+\begin{enumerate}[resume]
+  \item \me, S.~Noei, F.~Nateghi Haredasht, J.~H.~Chen, G.~Jurman, A.~Pižurica, and S.~Van Huffel.
+    Deconver: A Deconvolutional Network for Medical Image Segmentation.
+    \venue{IEEE Journal of Biomedical and Health Informatics}, 30(10):8356--8368, 2026.
+    [\lnk{https://doi.org/10.1109/JBHI.2025.3623381}{paper}, \lnk{https://github.com/pashtari/deconver}{code}]
+  \item \me\textsuperscript{*}, P.~Behmandpoor\textsuperscript{*}, F.~Nateghi Haredasht, J.~H.~Chen, P.~Patrinos, and S.~Van Huffel.
+    Quantization-aware Matrix Factorization for Low Bit Rate Image Compression.
+    \venue{Information Sciences}, 722:122646, 2026. (\textsuperscript{*}equal contribution)
+    [\lnk{https://doi.org/10.1016/j.ins.2025.122646}{paper}, \lnk{https://github.com/pashtari/qmf}{code}]
+  \item M.~Naseri, \me, M.~Seif, E.~De Poorter, H.~V.~Poor, and A.~Shahid.
+    Deep Learning-Based Image Compression for Wireless Communications: Impacts on Robustness, Throughput, and Latency.
+    \venue{npj Wireless Technology}, 2:14, 2026.
+    [\lnk{https://arxiv.org/abs/2411.10650}{preprint}]
+  \item E.~de la Rosa, M.~Reyes, S.-L.~Liew, \dots, \me, \dots, and B.~Wiestler (59 authors).
+    DeepISLES: A Clinically Validated Ischemic Stroke Segmentation Model from the ISLES'22 Challenge.
+    \topvenue{Nature Communications}, 16:7357, 2025.
+    [\lnk{https://doi.org/10.1038/s41467-025-62373-x}{paper}]
+  \item F.~Nateghi Haredasht, I.~Lopez, S.~Tate, \me, M.~M.~Chan, D.~Kulkarni, et al.
+    Predicting Treatment Retention in Medication for Opioid Use Disorder: A Machine Learning Approach Using NLP and LLM-Derived Clinical Features.
+    \venue{Journal of the American Medical Informatics Association}, 32(12):1865--1876, 2025.
+    [\lnk{https://doi.org/10.1093/jamia/ocaf157}{paper}]
+  \item \me, D.~M.~Sima, L.~De Lathauwer, D.~Sappey-Marinier, F.~Maes, and S.~Van Huffel.
+    Factorizer: A Scalable Interpretable Approach to Context Modeling for Medical Image Segmentation.
+    \topvenue{Medical Image Analysis}, 84:102706, 2023.
+    [\lnk{https://doi.org/10.1016/j.media.2022.102706}{paper}, \lnk{https://github.com/pashtari/factorizer}{code}]
+  % The one break allowed after a hyphen: without it the line above stretches. Text extraction reads
+  % "PreActivation" here, which costs nothing in a paper title.
+  \item \me, B.~Barile, S.~Van Huffel, and D.~Sappey-Marinier.
+    New Multiple Sclerosis Lesion Segmentation and Detection Using Pre-\allowbreak Activation U-Net.
+    \venue{Frontiers in Neuroscience}, 16:975862, 2022.
+    [\lnk{https://doi.org/10.3389/fnins.2022.975862}{paper}]
+  \item B.~Barile, \me, C.~Stamile, A.~Marzullo, F.~Maes, F.~Durand-Dubief, et al.
+    Classification of Multiple Sclerosis Clinical Profiles Using Machine Learning and Grey Matter Connectome.
+    \venue{Frontiers in Robotics and AI}, 9:926255, 2022.
+    [\lnk{https://doi.org/10.3389/frobt.2022.926255}{paper}]
+  \item \me, F.~Nateghi Haredasht, and H.~Beigy.
+    Supervised Fuzzy Partitioning.
+    \venue{Pattern Recognition}, 97:107013, 2020.
+    [\lnk{https://doi.org/10.1016/j.patcog.2019.107013}{paper}]
+\end{enumerate}
+
+% Left out: "Longitudinal Multiple Sclerosis Lesion Segmentation Using Pre-Activation U-Net", MSSEG-2
+% challenge proceedings, 45--51, 2021. The Frontiers in Neuroscience article above supersedes it.
+\pubgroup{Workshop and challenge papers}
+\begin{enumerate}[resume]
+  \item N.~Vyncke, \me, and A.~Pižurica.
+    Neural Field Fourier Token Mixers for Medical Image Segmentation.
+    \venue{Off-Grid Workshop on Continuous Representations and Grid-Free Methods, MICCAI}, 2026.
+  \item N.~Vyncke, S.~Noei, G.~Jurman, A.~Pižurica, and \me.
+    Deconver for Stroke Lesion Segmentation.
+    \venue{SWITCH+ Workshop and ISLES Challenge, MICCAI}, 2026.
+  \item \me, F.~Maes, and S.~Van Huffel.
+    Low-Rank Convolutional Networks for Brain Tumor Segmentation.
+    \venue{BrainLes Workshop, MICCAI 2020}, LNCS, Springer, 470--480, 2021.
+    [\lnk{https://doi.org/10.1007/978-3-030-72084-1_42}{paper}]
+\end{enumerate}
+}
+
+% -------------------------------------------------------------------- software
+\cvsection{Open-Source Software}
+\begin{itemize}
+  \item \lead{\lnk{https://github.com/pashtari/inro}{Inro}} (\texttt{pip install inro}): a unified PyTorch
+    framework for implicit neural representations, with FUTON, SIREN, FINER, Instant-NGP, TensoRF, and other
+    baselines, benchmarks for images, shapes, and radiance fields, and
+    \lnk{https://pashtari.github.io/inro/}{documentation}.
+  \item \lead{\lnk{https://github.com/pashtari/factorizer}{Factorizer}},
+    \lead{\lnk{https://github.com/pashtari/deconver}{Deconver}}, and
+    \lead{\lnk{https://github.com/pashtari/qmf}{QMF}}: PyTorch packages with differentiable matrix
+    factorization and deconvolution layers, the segmentation models built on them, and an integer matrix
+    factorization codec for images.
+\end{itemize}
+
+% ---------------------------------------------------------------------- honors
+\cvsection{Honors and Awards}
+\begin{itemize}
+  \item Gold Reviewer Award, ICML: among the top reviewers, by area-chair ratings \yr{2026}
+  \item Third place (20 teams) and invited oral, MICCAI ISLES challenge on ischemic stroke lesion segmentation \yr{2022}
+  \item First place on two leaderboards (24 teams), MICCAI MSSEG-2 challenge on new multiple sclerosis lesions \yr{2021}
+  \item Marie Skłodowska-Curie Early-Stage Researcher fellowship, EU Horizon 2020 (INSPiRE-MED network) \yr{2019 -- 2022}
+  \item Silver medal (top 5\% of more than 800 teams), Kaggle Winton Stock Market Challenge \yr{2016}
+  \item Ranked 51st of more than 20,000 candidates, Iran's national MSc entrance exam in electrical engineering \yr{2014}
+\end{itemize}
+
+% --------------------------------------------------------------------- service
+\cvsection{Service, Mentoring, and Presentations}
+\begin{itemize}
+  \item \lead{Reviewing:} 33 manuscripts since 2020 for NeurIPS, ICML, MICCAI, and EUSIPCO (2026), PSB (2025),
+    the BrainLes workshop at MICCAI (2020), and ten journals, including IEEE Trans.\ Image Processing, IEEE
+    Trans.\ Medical Imaging, Pattern Recognition, and Information Sciences. Review Editor, Frontiers in
+    Neuroimaging, since 2024.
+  \item \lead{Mentoring and teaching:} co-supervisor of PhD students Niels Vyncke and Deniz Tahmouresi and MSc
+    student Dylan Vlaminck, Ghent University; supervised two MSc theses, KU Leuven, 2019--2021; exercise
+    sessions and a guest lecture for the course Artificial Intelligence, Ghent University, 2026; member of two
+    PhD examination boards, Ghent University, 2026.
+  \item \lead{Presentations:} invited oral, BrainLes workshop at MICCAI 2022; MSSEG-2 challenge day, 2021
+    (virtual); poster, ISMRM 2022.
+\end{itemize}
+
+\end{document}

@@ -20,6 +20,9 @@ const year = new Date().getFullYear();
     </div>
 
     <ul class="links">
+      <li>
+        <a href={site.links.cv} type="application/pdf">CV<span class="visually-hidden"> (PDF)</span></a>
+      </li>
       <li><a href={site.links.scholar}>Google Scholar</a></li>
       <li><a href={site.links.github}>GitHub</a></li>
       <li><a href={site.links.linkedin}>LinkedIn</a></li>
@@ -44,6 +47,7 @@ const year = new Date().getFullYear();
   }
 
   .inner {
+    container-type: inline-size;
     display: grid;
     gap: 2rem;
     padding-block: clamp(2.5rem, 2rem + 3vw, 4rem) 2rem;
@@ -79,6 +83,15 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
     gap: 0.35rem 1.5rem;
     font-weight: 500;
+  }
+
+  /* Where the five links do not fit on one line, they form rows of three and
+     two rather than four and one. */
+  @container (max-width: 24.5rem) {
+    .inner .links {
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+    }
   }
 
   a {

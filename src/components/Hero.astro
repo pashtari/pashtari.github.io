@@ -33,6 +33,12 @@ import Icon from './Icon.astro';
         </ul>
         <ul class="profiles">
           <li>
+            <a href={site.links.cv} type="application/pdf">
+              <Icon name="doc" />
+              CV<span class="visually-hidden"> (PDF)</span>
+            </a>
+          </li>
+          <li>
             <a href={site.links.scholar}>
               <Icon name="scholar" />
               Google Scholar
@@ -216,13 +222,22 @@ import Icon from './Icon.astro';
     gap: 0.5rem 1.5rem !important;
   }
 
-  @container (min-width: 42rem) {
+  @container (min-width: 47rem) {
     .jump {
       flex-wrap: nowrap;
     }
 
     .profiles {
       flex-basis: auto;
+    }
+  }
+
+  /* Where the four profile links do not fit on one line, they form two rows of
+     two rather than three and one. */
+  @container (max-width: 26.5rem) {
+    .jump .profiles {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
     }
   }
 

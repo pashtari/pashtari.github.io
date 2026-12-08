@@ -36,6 +36,10 @@ Common changes:
 - **Announce something else.** Change the headline, the items and `until` in the same object.
 - **Replace the portrait.** Put the new photograph at `src/assets/portrait/headshot.jpg`, then rebuild
   the social card (see below).
+- **Update the CV.** Edit `cv/cv.tex`, then run `npm run cv`. It builds the PDF with pdfLaTeX and moves it
+  to `public/pooya-ashtari-cv.pdf`, the file the hero, the contact section and the footer link to (through
+  `links.cv` in `site.ts`). Commit both. It needs a TeX distribution with `latexmk` and the `sourcesanspro`
+  and `sourcecodepro` packages; without the fonts it falls back to Helvetica. Keep the CV to two pages.
 
 ### Selected publications
 
@@ -129,15 +133,16 @@ src/
   styles/       design tokens and base styles
   assets/       figures, fonts, equations, the portrait photograph
   dev/          pages that exist only under `npm run dev` (the social card)
-public/         files served as they are: favicon, social card, robots.txt
+public/         files served as they are: favicon, social card, the CV's PDF, robots.txt
+cv/             the CV's LaTeX source
 scripts/        the asset generators described above
 ```
 
 ## Credits and licenses
 
 The code of this site is available under the [MIT license](LICENSE). The license does not cover the
-content: the text and the portrait photograph are © Pooya Ashtari, all rights reserved, and the figures and
-fonts keep the licenses of their sources.
+content: the text, the CV (with its source) and the portrait photograph are © Pooya Ashtari, all rights
+reserved, and the figures and fonts keep the licenses of their sources.
 
 | Material                                                                  | Source                                                                                           | Licence          |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------- |

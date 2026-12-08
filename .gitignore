@@ -17,6 +17,10 @@ npm-debug.log*
 !.vscode/extensions.json
 .idea/
 
+# LaTeX by-products of the CV: only its source is kept, and npm run cv moves the PDF to public/
+/cv/*
+!/cv/cv.tex
+
 # Python tooling used by scripts/
 __pycache__/
 *.pyc

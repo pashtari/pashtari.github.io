@@ -32,6 +32,8 @@ export const site = {
   description:
     'Pooya Ashtari is a postdoctoral researcher at Ghent University working on computer vision and deep learning: efficient and interpretable neural architectures, visual representation learning, multimodal learning and computational imaging.',
   links: {
+    /** The CV, built from cv/cv.tex by `npm run cv` (see the README). */
+    cv: '/pooya-ashtari-cv.pdf',
     scholar: 'https://scholar.google.com/citations?user=bzw1hJgAAAAJ',
     github: 'https://github.com/pashtari',
     linkedin: 'https://www.linkedin.com/in/pooya-ashtari/',

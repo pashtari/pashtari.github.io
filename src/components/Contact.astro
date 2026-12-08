@@ -26,6 +26,12 @@ const { affiliation } = site;
 
         <ul class="profiles">
           <li>
+            <a href={site.links.cv} type="application/pdf">
+              <Icon name="doc" />
+              CV<span class="visually-hidden"> (PDF)</span>
+            </a>
+          </li>
+          <li>
             <a href={site.links.scholar}>
               <Icon name="scholar" />
               Google Scholar
@@ -85,6 +91,19 @@ const { affiliation } = site;
     margin-top: 1.5rem;
     font-size: 0.9375rem;
     font-weight: 500;
+  }
+
+  .details {
+    container-type: inline-size;
+  }
+
+  /* Where the four profile links do not fit on one line, they form two rows of
+     two rather than three and one. */
+  @container (max-width: 26.5rem) {
+    .details .profiles {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+    }
   }
 
   .profiles a {
