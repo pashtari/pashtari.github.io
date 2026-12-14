@@ -1,7 +1,15 @@
 {
   "profile": "https://scholar.google.com/citations?user=bzw1hJgAAAAJ",
-  "updated": "2026-12-05",
+  "updated": "2026-12-14",
   "works": [
+    {
+      "id": "ILKRHgRFtOwC",
+      "title": "CSF synaptic proteins demonstrate region-wise associations with cerebral amyloid burden",
+      "authors": "S Alali, P Behmandpoor, P Ashtari, K Poesen, J Schaeverbeke",
+      "venue": "",
+      "year": 2026,
+      "citations": 0
+    },
     {
       "id": "p__nRnzSRKYC",
       "title": "Deconver for Stroke Lesion Segmentation",
@@ -64,7 +72,7 @@
       "authors": "E De La Rosa, M Reyes, SL Liew, A Hutton, R Wiest, J Kaesmacher, ...",
       "venue": "Nature communications 16 (1), 7357",
       "year": 2025,
-      "citations": 89
+      "citations": 93
     },
     {
       "id": "-_dYPAW6P2MC",
@@ -80,7 +88,7 @@
       "authors": "P Ashtari, P Behmandpoor, FN Haredasht, JH Chen, P Patrinos, ...",
       "venue": "Information Sciences, 122646",
       "year": 2025,
-      "citations": 3
+      "citations": 4
     },
     {
       "id": "OU6Ihb5iCvQC",
@@ -136,7 +144,7 @@
       "authors": "P Ashtari, F Maes, S Van Huffel",
       "venue": "International MICCAI Brainlesion Workshop, 470-480",
       "year": 2020,
-      "citations": 11
+      "citations": 12
     },
     {
       "id": "u-x6o8ySG0sC",
